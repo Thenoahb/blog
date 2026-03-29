@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import ReviewGrid from '../../components/ReviewGrid'
+
+const entries = await getCollection('movies')
+
+const reviews = entries
+  .map((e) => ({
+    slug: e.slug,
+    type: 'movie' as const,
+    title: e.data.title,
+    cover: e.data.cover,
+    year: e.data.year,
+    rating: e.data.rating,
+    genres: e.data.genres,
+    status: e.data.status,
+    director: e.data.director,
+    date: e.data.date.toISOString(),
+  }))
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
+const allGenres = [...new Set(reviews.flatMap((r) => r.genres))].sort()
+---
+
+<Base title="Movies — thenoahb">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="mb-10">
+      <p class="mb-2 text-xs font-medium uppercase tracking-widest text-violet-400">Reviews</p>
+      <h1 class="text-3xl font-bold tracking-tight text-zinc-50">Movies</h1>
+      <p class="mt-2 text-zinc-500">{reviews.length} {reviews.length === 1 ? 'film' : 'films'} reviewed</p>
+    </div>
+
+    <ReviewGrid client:load reviews={reviews} allGenres={allGenres} />
+  </div>
+</Base>

@@ -1,0 +1,91 @@
+---
+import Base from './Base.astro'
+import RatingDisplay from '../components/RatingDisplay.astro'
+import StatusBadge from '../components/StatusBadge.astro'
+
+interface Props {
+  title: string
+  cover: string
+  year: number
+  rating: number
+  genres: string[]
+  status: string
+  meta: Record<string, string | number>
+  tagline?: string
+  slug: string
+}
+
+const { title, cover, year, rating, genres, status, meta, tagline, slug } = Astro.props
+---
+
+<Base title={`${title} — thenoahb`} description={tagline} ogImage={cover}>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <!-- Hero -->
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-start">
+      <!-- Cover -->
+      <div class="shrink-0 lg:w-72">
+        <div class="group relative overflow-hidden rounded-xl shadow-2xl shadow-black/60">
+          <img
+            src={cover}
+            alt={title}
+            class="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            transition:name={`cover-${slug}`}
+            loading="eager"
+          />
+          <!-- Subtle gradient overlay -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="flex flex-1 flex-col gap-5 pt-1">
+        <div>
+          <div class="mb-2 flex flex-wrap items-center gap-2">
+            <StatusBadge status={status} />
+            <span class="text-sm text-zinc-500">{year}</span>
+          </div>
+          <h1
+            class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl"
+            transition:name={`title-${slug}`}
+          >
+            {title}
+          </h1>
+          {tagline && <p class="mt-2 text-lg italic text-zinc-400">"{tagline}"</p>}
+        </div>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-3">
+          <RatingDisplay rating={rating} size="lg" />
+          <span class="text-2xl font-bold text-zinc-100">{rating}<span class="text-base font-normal text-zinc-500">/10</span></span>
+        </div>
+
+        <!-- Genres -->
+        <div class="flex flex-wrap gap-2">
+          {genres.map((g) => (
+            <span class="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+              {g}
+            </span>
+          ))}
+        </div>
+
+        <!-- Meta table -->
+        <dl class="grid grid-cols-2 gap-x-8 gap-y-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 sm:grid-cols-3">
+          {Object.entries(meta).map(([key, value]) => (
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-widest text-zinc-500">{key}</dt>
+              <dd class="mt-0.5 text-sm font-medium text-zinc-200">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="my-12 border-t border-zinc-800/60"></div>
+
+    <!-- Review body -->
+    <div class="prose mx-auto max-w-3xl">
+      <slot />
+    </div>
+  </article>
+</Base>

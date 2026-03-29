@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content'
+import ReviewLayout from '../../layouts/ReviewLayout.astro'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('movies')
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+const { Content } = await entry.render()
+const d = entry.data
+
+const meta: Record<string, string | number> = {
+  Director: d.director,
+  Year: d.year,
+  Runtime: `${d.runtime} min`,
+}
+---
+
+<ReviewLayout
+  title={d.title}
+  cover={d.cover}
+  year={d.year}
+  rating={d.rating}
+  genres={d.genres}
+  status={d.status}
+  meta={meta}
+  tagline={d.tagline}
+  slug={entry.slug}
+>
+  <Content />
+</ReviewLayout>

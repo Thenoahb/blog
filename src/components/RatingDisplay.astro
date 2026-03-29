@@ -1,0 +1,21 @@
+---
+interface Props {
+  rating: number
+  size?: 'sm' | 'md' | 'lg'
+}
+
+const { rating, size = 'md' } = Astro.props
+const filled = Math.round(rating / 2)
+const empty = 5 - filled
+
+const starSizes = { sm: 'text-xs', md: 'text-sm', lg: 'text-xl' }
+---
+
+<div class:list={['flex items-center gap-0.5', starSizes[size]]} aria-label={`Rating: ${rating} out of 10`}>
+  {Array.from({ length: filled }).map(() => (
+    <span class="text-amber-400">★</span>
+  ))}
+  {Array.from({ length: empty }).map(() => (
+    <span class="text-zinc-700">★</span>
+  ))}
+</div>

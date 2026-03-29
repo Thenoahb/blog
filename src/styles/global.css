@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-zinc-950: #09090b;
+  --color-surface: #111113;
+  --color-surface-alt: #1c1c21;
+  --color-border: #27272a;
+  --color-accent: #a78bfa;
+  --color-accent-dim: #7c3aed;
+  --color-star: #fbbf24;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #09090b;
+  color: #fafafa;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #09090b; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+/* Prose styles for review body */
+.prose {
+  color: #a1a1aa;
+  line-height: 1.8;
+  max-width: 72ch;
+}
+.prose p { margin-bottom: 1.25rem; }
+.prose h2 { color: #fafafa; font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.75rem; }
+.prose h3 { color: #fafafa; font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.prose blockquote {
+  border-left: 3px solid #a78bfa;
+  padding-left: 1rem;
+  color: #71717a;
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+.prose strong { color: #e4e4e7; }
+.prose a { color: #a78bfa; text-decoration: underline; text-underline-offset: 3px; }
+.prose a:hover { color: #c4b5fd; }

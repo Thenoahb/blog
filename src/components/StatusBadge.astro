@@ -1,0 +1,21 @@
+---
+interface Props {
+  status: string
+}
+
+const { status } = Astro.props
+
+const config: Record<string, { label: string; classes: string }> = {
+  reviewed: { label: 'Reviewed', classes: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
+  watching: { label: 'Watching', classes: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
+  'want-to-watch': { label: 'Want to Watch', classes: 'bg-zinc-700/50 text-zinc-400 border-zinc-600/30' },
+  reading: { label: 'Reading', classes: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
+  'want-to-read': { label: 'Want to Read', classes: 'bg-zinc-700/50 text-zinc-400 border-zinc-600/30' },
+}
+
+const { label, classes } = config[status] ?? { label: status, classes: 'bg-zinc-700/50 text-zinc-400 border-zinc-600/30' }
+---
+
+<span class:list={['inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium', classes]}>
+  {label}
+</span>
